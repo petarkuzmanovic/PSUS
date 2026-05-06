@@ -285,4 +285,88 @@ public class ProcessingSystemTests
         Assert.Equal(2, top[1].Priority);
         Assert.Equal(3, top[2].Priority);
     }
+
+    [Fact]
+    public async Task TimeoutJob_BivaAbortiran()
+    {
+        using var system = new ProcessingSystem(new SystemConfig
+        {
+            WorkerCount = 1,
+            MaxQueueSize = 10,
+            InitialJobs = Array.Empty<Job>()
+        })
+        {
+            JobTimeout = TimeSpan.FromMilliseconds(50) // skrati timeout
+        };
+
+        var job = new Job(JobType.IO, "delay:500", 1); // traje duže od timeout-a
+
+        var handle = system.Submit(job);
+
+        await Assert.ThrowsAsync<JobAbortedException>(async () =>
+            await handle!.Result.WaitAsync(TimeSpan.FromSeconds(2))
+        );
+    }
+    [Fact]
+    public async Task NepoznatJobType_BacaException()
+    {
+        using var system = new ProcessingSystem(PravaConfig());
+
+        var job = new Job((JobType)999, "x", 1);
+
+        var handle = system.Submit(job);
+
+        await Assert.ThrowsAnyAsync<Exception>(async () =>
+            await handle!.Result
+        );
+    }
+    [Fact]
+    public void GetTopJobs_Nula_VracaPrazno()
+    {
+        using var system = new ProcessingSystem(PravaConfig(workers: 0));
+
+        var result = system.GetTopJobs(0);
+
+        Assert.Empty(result);
+    }
+    [Fact]
+    public void JobCompletedEventArgs_PostavljaPolja()
+    {
+        var job = new Job(JobType.IO, "delay:10", 1);
+        var args = new JobCompletedEventArgs(job, 42, TimeSpan.FromMilliseconds(100));
+        Assert.Equal(job, args.Job);
+        Assert.Equal(42, args.Result);
+    }
+
+    [Fact]
+    public void JobFailedEventArgs_PostavljaPolja()
+    {
+        var job = new Job(JobType.IO, "delay:10", 1);
+        var ex = new Exception("test");
+        var args = new JobFailedEventArgs(job, 1, "TIMEOUT", ex);
+        Assert.Equal(job, args.Job);
+        Assert.Equal("TIMEOUT", args.Reason);
+    }
+    [Fact]
+    public void ReportGenerator_Rotacija_PrepisujeNajstariji()
+    {
+        var dir = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N"));
+        var gen = new ReportGenerator(dir);
+        for (int i = 0; i < 12; i++)
+            gen.Generate(Array.Empty<ExecutionRecord>());
+        int count = Directory.GetFiles(dir, "*.xml").Length;
+        Assert.Equal(10, count);
+        Directory.Delete(dir, true);
+    }
+
+    [Fact]
+    public void ExecutionRecord_CuvaPolja()
+    {
+        var id = Guid.NewGuid();
+        var rec = new ExecutionRecord(id, JobType.Prime, JobOutcome.Completed,
+                                      TimeSpan.FromSeconds(1), DateTime.Now);
+        Assert.Equal(id, rec.JobId);
+        Assert.Equal(JobType.Prime, rec.Type);
+        Assert.Equal(JobOutcome.Completed, rec.Outcome);
+    }
 }
