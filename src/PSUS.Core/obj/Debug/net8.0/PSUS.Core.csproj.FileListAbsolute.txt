@@ -1,0 +1,11 @@
+D:\psusu\PSUS\PSUS\src\PSUS.Core\bin\Debug\net8.0\PSUS.Core.deps.json
+D:\psusu\PSUS\PSUS\src\PSUS.Core\bin\Debug\net8.0\PSUS.Core.dll
+D:\psusu\PSUS\PSUS\src\PSUS.Core\bin\Debug\net8.0\PSUS.Core.pdb
+D:\psusu\PSUS\PSUS\src\PSUS.Core\obj\Debug\net8.0\PSUS.Core.GeneratedMSBuildEditorConfig.editorconfig
+D:\psusu\PSUS\PSUS\src\PSUS.Core\obj\Debug\net8.0\PSUS.Core.AssemblyInfoInputs.cache
+D:\psusu\PSUS\PSUS\src\PSUS.Core\obj\Debug\net8.0\PSUS.Core.AssemblyInfo.cs
+D:\psusu\PSUS\PSUS\src\PSUS.Core\obj\Debug\net8.0\PSUS.Core.csproj.CoreCompileInputs.cache
+D:\psusu\PSUS\PSUS\src\PSUS.Core\obj\Debug\net8.0\PSUS.Core.dll
+D:\psusu\PSUS\PSUS\src\PSUS.Core\obj\Debug\net8.0\refint\PSUS.Core.dll
+D:\psusu\PSUS\PSUS\src\PSUS.Core\obj\Debug\net8.0\PSUS.Core.pdb
+D:\psusu\PSUS\PSUS\src\PSUS.Core\obj\Debug\net8.0\ref\PSUS.Core.dll

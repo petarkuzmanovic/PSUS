@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>PSUS</RootNamespace>
+  </PropertyGroup>
+  <!-- Testovi mogu da pristupe internal metodama (Complete, Abort na JobHandle) -->
+  <ItemGroup>
+    <InternalsVisibleTo Include="PSUS.Tests" />
+  </ItemGroup>
+</Project>

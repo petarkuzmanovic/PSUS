@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Izvestaj VremePravljenja="2026-05-04T22:27:14">
+  <IzvrsenoPoTipu>
+    <Stavka Tip="Prime" Broj="115" />
+    <Stavka Tip="IO" Broj="74" />
+  </IzvrsenoPoTipu>
+  <ProsecnoVremePoTipu>
+    <Stavka Tip="Prime" ProsekMs="65.02" />
+    <Stavka Tip="IO" ProsekMs="845.36" />
+  </ProsecnoVremePoTipu>
+  <NeuspesniPoTipu>
+    <Stavka Tip="IO" Broj="22" />
+  </NeuspesniPoTipu>
+</Izvestaj>
